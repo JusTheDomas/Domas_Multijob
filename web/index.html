@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domas Multi Job</title>
+
+  <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    #ui-wrapper {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 30px;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box border-trace"></div>
+  <div id="ui-wrapper">
+    <div id="jobs-box" class="box glow-frame">
+      <h2>Jobs</h2>
+      <div id="jobs-list"></div>
+    </div>
+
+    <div id="info-box" class="box glow-frame">
+      <h2>Info</h2>
+
+      <div class="badge">
+        <i class="fa-solid fa-ranking-star"></i>
+        <span id="grade-txt">Grade&nbsp;—</span>
+      </div>
+
+      <div class="badge">
+        <i class="fa-solid fa-money-bill-wave"></i>
+        <span id="salary-txt">Salary&nbsp;—</span>
+      </div>
+
+      <button id="equip-btn"><i class="fa-solid fa-check"></i> Equip</button>
+      <button id="delete-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

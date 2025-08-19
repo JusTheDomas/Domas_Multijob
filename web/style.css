@@ -1,0 +1,174 @@
+:root {
+  --dark-glass: rgba(30, 30, 30, 0.85);
+  --card-glass: rgba(40, 40, 40, 0.90);
+  --border:     rgba(255, 255, 255, 0.08);
+  --highlight:  #1e90ff;
+  --white:      #f4f4f4;
+  --shadow:     0 4px 24px rgba(0, 0, 0, 0.6);
+
+  --bg:      var(--card-glass);
+  --text:    var(--white);
+  --accent:  var(--highlight);
+  --btn-bg:  rgba(255, 255, 255, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+.box {
+  display: none;
+  background: var(--bg);
+  color: var(--text);
+  width: 260px;
+  min-height: 300px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  backdrop-filter: none;
+  transition: all 0.2s ease;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.box h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  background: var(--btn-bg);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.jobBtn {
+  width: 100%;
+  text-align: center;
+  margin: 10px 0;
+}
+.jobBtn.selected {
+  outline: 2px solid var(--accent);
+}
+
+#ui-wrapper {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 30px;
+  width: auto;
+}
+
+.box,
+#jobs-box,
+#info-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.border-trace {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.border-trace::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, transparent 0%, var(--highlight) 50%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  animation: traceBorder 2s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+  mask: border-box;
+}
+@keyframes traceBorder {
+  0%   { background-position: 100% 0; }
+  25%  { background-position: 100% 100%; }
+  50%  { background-position: 0 100%; }
+  75%  { background-position: 0 0; }
+  100% { background-position: 100% 0; }
+}
+
+.box{
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+body.show-menu  #jobs-box,
+body.show-info  #info-box{
+  opacity: 1;
+}
+
+.jobBtn{
+  transform: translateX(40px);
+  opacity: 0;
+}
+body.show-menu .jobBtn{
+  animation: slideIn 1s forwards;
+}
+@keyframes slideIn{
+  from{ transform: translateX(40px); opacity: 0; }
+  to  { transform: translateX(0);    opacity: 1; }
+}
+
+#info-box {
+  transform: translateX(40px);
+  opacity: 0;
+}
+body.show-info #info-box {
+  animation: fadeSlideIn 0.8s ease forwards;
+}
+@keyframes fadeSlideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--text);
+  animation: glitch-anim 0.4s ease;
+}
+@keyframes glitch-anim {
+  0%   { transform: skew(0deg) scale(1);    opacity: 1; }
+  25%  { transform: skew(-10deg) scale(1.1); opacity: 0.7; }
+  50%  { transform: skew(10deg) scale(0.9);  opacity: 0.5; }
+  75%  { transform: skew(-5deg) scale(1.05); opacity: 0.8; }
+  100% { transform: skew(0deg) scale(1);    opacity: 1; }
+}

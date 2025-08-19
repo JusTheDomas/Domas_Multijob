@@ -1,0 +1,74 @@
+add_ace group.admin domas.multijob.addjob allow
+add_ace group.admin domas.multijob.removejob allow
+
+
+Add job:
+
+-- Add job "police" with grade 2 to player (server ID 45)
+local success, errorMsg = exports['Domas_MultiJob']:addJobForce(45, 'police', 2)
+
+if success then
+    print('Job forcefully added!')
+else
+    print('Failed:', errorMsg)
+end
+
+
+local success = exports['Domas_MultiJob']:addJobForce('A1BC23DE', 'mechanic', 1)
+
+
+Add job (Respect Config.MaxJobs):
+
+-- Add "ambulance" job with grade 1 to player
+local success, errorMsg = exports['Domas_MultiJob']:addJob(source, 'ambulance', 1)
+
+if success then
+    print('Job added!')
+else
+    print('Could not add job:', errorMsg)
+end
+
+
+Remove Job:
+
+-- Remove "taxi" job from player with server ID 20
+local removed = exports['Domas_MultiJob']:removeJob(20, 'taxi')
+
+if removed then
+    print('Job removed.')
+else
+    print('Player did not have that job.')
+end
+
+Get job count:
+-- Count jobs for player with server ID 33
+local count = exports['Domas_MultiJob']:getJobCount(33)
+print('Player has', count, 'jobs.')
+
+Get jobs:
+local jobs = exports['Domas_MultiJob']:getJobs(source)
+
+for _, job in pairs(jobs) do
+    print(('[%s] %s (Grade %d)'):format(job.job, job.job_label, job.grade_level))
+end
+
+Example output:
+[police] Police Department (Grade 3)
+[taxi] Taxi Driver (Grade 0)
+
+Has job:
+
+-- Check if player has "ambulance" job
+if exports['Domas_MultiJob']:hasJob(source, 'ambulance') then
+    print('Player is EMS.')
+else
+    print('Player is not EMS.')
+end
+
+exports['Domas_MultiJob']:getJobCount(12)
+exports['Domas_MultiJob']:getJobCount('B2XY93MN')
+
+-- Edit grade (For boss menu)
+
+local success, msg = exports['Domas_MultiJob']:editGrade(identifier, job, grade_level, grade_label)
+
